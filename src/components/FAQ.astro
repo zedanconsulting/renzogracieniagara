@@ -1,7 +1,7 @@
 ---
 import faq from '../content/faq.json';
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/^\[CONFIRM[^\]]*\]\s*/, '') } })) };
 ---
 <section class="container-x section" aria-labelledby="faq-h">
   <div class="grid gap-8 lg:grid-cols-[1fr_2fr]">
@@ -13,7 +13,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
       {faq.map((f) => (
         <details class="disclosure group">
           <summary class="py-4 font-semibold text-lg hover:text-accent-hover group-open:text-accent">{f.q}</summary>
-          <p class="pb-5 -mt-1 text-muted prose-width">{f.a}</p>
+          <p class="pb-5 -mt-1 text-muted prose-width">{f.a.startsWith('[CONFIRM') ? <><span class="placeholder">CONFIRM</span> {f.a.replace(/^\[CONFIRM[^\]]*\]\s*/, '')}</> : f.a}</p>
         </details>
       ))}
     </div>

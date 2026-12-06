@@ -5,17 +5,14 @@ import LeadBlock from './LeadBlock.astro';
 import t from '../content/testimonials.json';
 import Gallery from './Gallery.astro';
 import ReviewBadge from './ReviewBadge.astro';
-interface QA { q: string; a: string }
+import FAQ from './FAQ.astro';
 interface Props {
   title: string; description: string; eyebrow: string; h1: string; lead: string;
-  points: string[]; tag?: string; classes: { name: string; when: string }[]; faq: QA[]; program?: string;
+  points: string[]; tag?: string; classes: { name: string; when: string }[]; program?: string;
 }
-const { title, description, eyebrow, h1, lead, points, tag, classes, faq, program } = Astro.props;
-const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/^\[CONFIRM[^\]]*\]\s*/, '') } })) };
+const { title, description, eyebrow, h1, lead, points, tag, classes, program } = Astro.props;
 ---
 <Base title={title} description={description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <section class="container-x section grid gap-10 lg:grid-cols-[1.1fr_1fr] items-start">
     <div>
       <p class="eyebrow">{eyebrow}</p>
@@ -52,15 +49,5 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
     </section>
   )}
 
-  <section class="container-x section" aria-labelledby="lfaq-h">
-    <h2 id="lfaq-h" class="text-3xl font-bold mb-6">Common questions</h2>
-    <div class="space-y-3">
-      {faq.map((f) => (
-        <details class="bg-surface border border-line rounded-lg p-4">
-          <summary class="cursor-pointer font-semibold min-h-11 flex items-center">{f.q}</summary>
-          <p class="mt-2 text-muted">{f.a.startsWith('[CONFIRM') ? <><span class="placeholder">CONFIRM</span> {f.a.replace(/^\[CONFIRM[^\]]*\]\s*/, '')}</> : f.a}</p>
-        </details>
-      ))}
-    </div>
-  </section>
+  <FAQ />
 </Base>

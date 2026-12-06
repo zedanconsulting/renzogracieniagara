@@ -9,10 +9,10 @@ import inst from '../content/instructors.json';
     <h1 class="text-4xl md:text-5xl font-extrabold mt-2 mb-8">Instructors</h1>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {inst.map((i) => (
-        <article class="bg-surface border border-line rounded-lg overflow-hidden flex flex-col">
-          <img src={u(i.photo)} alt={`${i.name}, ${i.role}`} width="600" height="750" loading="lazy" class="w-full aspect-[4/5] object-cover object-top" />
-          <div class="p-5 flex-1">
-            <h2 class="text-2xl font-bold">{i.name}</h2>
+        <article class="bg-surface border border-line rounded-lg overflow-hidden flex flex-row sm:flex-col">
+          <img src={u(i.photo)} alt={`${i.name}, ${i.role}`} width="600" height="750" loading="lazy" class="w-28 shrink-0 self-start sm:w-full aspect-[4/5] object-cover object-top" />
+          <div class="p-4 sm:p-5 flex-1">
+            <h2 class="text-xl sm:text-2xl font-bold">{i.name}</h2>
             <p class="text-accent font-semibold">{i.role}</p>
             <p class="mt-2 text-muted">{i.bio ?? <span class="placeholder">[BIO NEEDED]</span>}</p>
           </div>
