@@ -11,6 +11,7 @@ import s from '../content/settings.json';
 import tm from '../content/testimonials.json';
 import Location from '../components/Location.astro';
 import Gallery from '../components/Gallery.astro';
+import ReviewBadge from '../components/ReviewBadge.astro';
 const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: s.name, foundingDate: '2022-09',
   telephone: s.phone, email: s.email, url: Astro.site,
   address: { '@type': 'PostalAddress', streetAddress: s.address.street, addressLocality: s.address.city,
@@ -74,7 +75,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation'
         <figcaption class="mt-3 text-muted">{x.name}, {x.context}</figcaption>
       </figure>
     ))}
-    <p class="mt-3"><span class="placeholder">ADD 2 TO 3 GOOGLE REVIEWS + STAR RATING</span></p>
+    <div class="mt-4"><ReviewBadge variant="card" /></div>
   </section>
 
   <Gallery tag="home" />

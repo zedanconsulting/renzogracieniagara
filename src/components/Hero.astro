@@ -2,6 +2,7 @@
 import { u } from "../lib/url";
 import s from '../content/settings.json';
 import p from '../content/pricing.json';
+import ReviewBadge from './ReviewBadge.astro';
 interface Props { headline: string; sub: string; proof?: string; eyebrow?: string }
 const { headline, sub, proof = 'Brazilian black belt instructors. All levels welcome.', eyebrow = s.tagline } = Astro.props;
 // Drop real media in via the "media" slot, e.g.
@@ -21,6 +22,7 @@ const hasMedia = Astro.slots.has('media');
         <a href={u("/free-class")} class="btn btn-lg w-full sm:w-auto">{s.ctaLabel}</a>
         <a href={u("/pricing")} class="btn btn-lg btn-ghost w-full sm:w-auto">Memberships from {p.fromPrice} a month</a>
       </div>
+      <div class="mt-4"><ReviewBadge /></div>
     </div>
 
     <div class="relative w-full max-w-sm mx-auto md:max-w-none">

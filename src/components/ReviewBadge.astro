@@ -1,0 +1,19 @@
+---
+// Google rating summary. Numbers are copied by hand from the Google Business listing (settings.google.asOf).
+import s from '../content/settings.json';
+interface Props { variant?: 'inline' | 'card' }
+const { variant = 'inline' } = Astro.props;
+const g = s.google;
+---
+{variant === 'inline'
+  ? <a href={g.url} rel="noopener" data-event="reviews_click" class="inline-flex items-center gap-2 min-h-11 text-sm text-muted hover:text-ink">
+      <span aria-hidden="true" class="text-[#f5a623] tracking-tight text-base">★★★★★</span>
+      <span><strong class="text-ink">{g.rating}</strong> on Google · {g.count} reviews</span>
+    </a>
+  : <div class="bg-surface border border-line rounded-lg p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+      <div>
+        <p class="flex items-center gap-3"><span class="text-4xl font-bold font-[family-name:var(--font-display)]">{g.rating}</span><span aria-hidden="true" class="text-[#f5a623] text-2xl">★★★★★</span></p>
+        <p class="text-muted mt-1">From {g.count} Google reviews. "{g.topTheme[0].toUpperCase() + g.topTheme.slice(1)}" comes up in {g.topThemeCount} of them.</p>
+      </div>
+      <a href={g.url} rel="noopener" data-event="reviews_click" class="btn btn-ghost shrink-0">Read our Google reviews</a>
+    </div>}
