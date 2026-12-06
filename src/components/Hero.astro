@@ -19,8 +19,8 @@ const hasMedia = Astro.slots.has('media');
         <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-accent"></span>{proof}
       </p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <a href={u("/free-class")} class="btn btn-lg w-full sm:w-auto">{s.ctaLabel}</a>
-        <a href={u("/pricing")} class="btn btn-lg btn-ghost w-full sm:w-auto">Memberships from {p.fromPrice} a month</a>
+        <a href={u("/free-class")} class="btn btn-lg w-full sm:w-auto whitespace-nowrap">{s.ctaLabel}</a>
+        <a href={u("/pricing")} class="btn btn-lg btn-ghost w-full sm:w-auto whitespace-nowrap">Plans from {p.fromPrice}/mo</a>
       </div>
       <div class="mt-4"><ReviewBadge /></div>
     </div>
