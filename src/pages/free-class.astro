@@ -1,0 +1,29 @@
+---
+import Landing from '../components/Landing.astro';
+import p from '../content/pricing.json';
+import ScheduleGrid from '../components/ScheduleGrid.astro';
+---
+<Landing
+  title="Book a Free BJJ Class in St. Catharines | Renzo Gracie Niagara"
+  description="Try Brazilian jiu-jitsu free at Renzo Gracie Niagara, 486 Grantham Ave, St. Catharines. Classes for adults, teens, kids and Little Ninjas."
+  eyebrow="No experience needed"
+  h1="Your first class is on us"
+  lead="Pick a class that fits your week, show up in comfortable clothes, and we will take it from there."
+  points={[
+    p.trial,
+    'Adults, teens, kids and Little Ninjas (ages 3 to 5)',
+    'Brazilian black belt instructors',
+    '486 Grantham Ave, corner of Grantham and Linwell, side corridor of Shoppers',
+  ]}
+  classes={[]}
+  faq={[
+    { q: 'What should I bring?', a: '[CONFIRM WITH OWNER] Athletic clothes without zippers, a water bottle and flip-flops for off the mat. Kids can wear a t-shirt and shorts or track pants.' },
+    { q: 'Where do I park?', a: '[CONFIRM WITH OWNER] Free parking in Linwell Plaza. Our entrance is in the side corridor of Shoppers.' },
+    { q: 'What happens after the free class?', a: 'Ask any questions, and if you like it, pick a membership. No pressure. Monthly plans need 30 days notice to cancel.' },
+  ]}
+>
+  <section class="container-x section" aria-label="Weekly schedule">
+    <h2 class="text-3xl font-bold mb-6">Pick a class</h2>
+    <ScheduleGrid />
+  </section>
+</Landing>

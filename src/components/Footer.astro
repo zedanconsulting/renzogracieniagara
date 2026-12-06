@@ -1,27 +1,48 @@
 ---
 import { u } from "../lib/url";
 import s from '../content/settings.json';
+const link = 'min-h-11 inline-flex items-center text-muted hover:text-ink underline decoration-line-strong hover:decoration-accent';
+const head = 'font-[family-name:var(--font-display)] font-bold uppercase tracking-widest text-sm text-ink mb-2';
+// Landing pages carry the booking block (#book); jump to it instead of reloading /free-class.
+const landing = ['/free-class', '/beginners', '/kids', '/women'].some((p) => Astro.url.pathname.startsWith(u(p)));
+const bookHref = landing ? '#book' : u('/free-class');
 ---
-<footer class="border-t border-line mt-16 py-10 text-muted">
-  <div class="container-x grid gap-8 md:grid-cols-3">
+<footer class="mt-16 border-t border-line bg-surface/40 pt-12 pb-32 md:pb-10">
+  <div class="container-x grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
-      <p class="font-bold text-ink">{s.name}</p>
-      <address class="not-italic mt-2">
+      <p class="inline-flex items-center gap-2.5">
+        <span aria-hidden="true" class="block w-1.5 h-7 bg-brand rounded-sm"></span>
+        <span class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide text-2xl text-ink leading-none">{s.name}</span>
+      </p>
+      <address class="not-italic mt-4 text-muted">
         {s.address.street}<br />{s.address.city}, {s.address.region} {s.address.postal}<br />
         <span class="text-sm">{s.address.note}</span>
       </address>
-      <a class="underline min-h-11 inline-flex items-center" data-event="directions_click" href={s.mapsUrl}>Get directions</a>
+      <a class={link} data-event="directions_click" href={s.mapsUrl}>Get directions</a>
     </div>
     <div class="flex flex-col">
-      <a class="underline min-h-11 inline-flex items-center" data-event="phone_click" href={`tel:${s.phoneHref}`}>{s.phone}</a>
-      <a class="underline min-h-11 inline-flex items-center" href={`mailto:${s.email}`}>{s.email}</a>
-      <a class="underline min-h-11 inline-flex items-center" href={s.instagram} rel="noopener">Instagram</a>
+      <p class={head}>Contact</p>
+      <a class={link} data-event="phone_click" href={`tel:${s.phoneHref}`}>{s.phone}</a>
+      <a class={`${link} break-all`} href={`mailto:${s.email}`}>{s.email}</a>
+      <a class={link} href={s.instagram} rel="noopener">Instagram</a>
     </div>
     <div class="flex flex-col">
-      <a class="underline min-h-11 inline-flex items-center" href={u("/free-class")}>{s.ctaLabel}</a>
-      <a class="underline min-h-11 inline-flex items-center" data-event="signup_click" href={s.gymdeskSignup}>Join / Member login</a>
-      <a class="underline min-h-11 inline-flex items-center" href={u("/pricing")}>Pricing</a>
+      <p class={head}>Train with us</p>
+      <a class={link} href={u("/free-class")}>{s.ctaLabel}</a>
+      <a class={link} data-event="signup_click" href={s.gymdeskSignup}>Join / Member login</a>
+      <a class={link} href={u("/pricing")}>Pricing</a>
     </div>
   </div>
-  <p class="container-x mt-8 text-sm">© {new Date().getFullYear()} {s.name}. Affiliated with the Renzo Gracie Association.</p>
+  <p class="container-x mt-10 pt-6 border-t border-line text-sm text-muted">© {new Date().getFullYear()} {s.name}. Affiliated with the Renzo Gracie Association.</p>
 </footer>
+
+<!-- Sticky mobile CTA bar (below md). Footer has pb-32 so it never covers content. -->
+<div class="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
+  <div class="grid grid-cols-[1fr_auto] gap-2 px-3 py-2.5">
+    <a href={bookHref} class="btn w-full">Book Free Class</a>
+    <a href={`tel:${s.phoneHref}`} data-event="phone_click" class="btn btn-ghost px-4" aria-label={`Call ${s.phone}`}>
+      <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      Call
+    </a>
+  </div>
+</div>

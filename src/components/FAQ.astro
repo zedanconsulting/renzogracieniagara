@@ -3,15 +3,20 @@ import faq from '../content/faq.json';
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<section class="container-x py-12" aria-labelledby="faq-h">
-  <h2 id="faq-h" class="text-3xl font-bold mb-6">Questions</h2>
-  <div class="space-y-3">
-    {faq.map((f) => (
-      <details class="bg-surface border border-line rounded-lg p-4">
-        <summary class="cursor-pointer font-semibold min-h-11 flex items-center">{f.q}</summary>
-        <p class="mt-2 text-muted">{f.a}</p>
-      </details>
-    ))}
+<section class="container-x section" aria-labelledby="faq-h">
+  <div class="grid gap-8 lg:grid-cols-[1fr_2fr]">
+    <div>
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-h" class="text-title mt-3">Questions</h2>
+    </div>
+    <div class="divide-y divide-line border-y border-line">
+      {faq.map((f) => (
+        <details class="disclosure group">
+          <summary class="py-4 font-semibold text-lg hover:text-accent-hover group-open:text-accent">{f.q}</summary>
+          <p class="pb-5 -mt-1 text-muted prose-width">{f.a}</p>
+        </details>
+      ))}
+    </div>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </section>

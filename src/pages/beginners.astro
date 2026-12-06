@@ -1,0 +1,37 @@
+---
+import Landing from '../components/Landing.astro';
+---
+<Landing
+  title="Beginner BJJ Classes in St. Catharines | Renzo Gracie Niagara"
+  description="Never trained before? Start Brazilian jiu-jitsu at Renzo Gracie Niagara in St. Catharines. Beginner-friendly adult classes, Gi and No-Gi. Book a free class."
+  eyebrow="Adults 16+, all levels"
+  h1="Start jiu-jitsu from zero. We will look after you."
+  lead="Most of our members walked in having never trained. Senior students pair up with every newcomer, and the pace is set for learning, not for a fight team."
+  program="adult"
+  points={[
+    'No experience or fitness level needed to start',
+    'Brazilian black belt instruction with roots in Barra Gracie, Rio de Janeiro',
+    'Real self-defense in every class, not just sport moves',
+    'Gi and No-Gi, mornings and evenings',
+  ]}
+  classes={[
+    { name: 'Adults (Gi)', when: 'Mon and Wed 10:00 to 11:15 am' },
+    { name: 'Adults (Gi)', when: 'Mon to Thu 7:00 to 8:30 pm' },
+    { name: 'No-Gi and Family', when: 'Saturday 10:00 to 11:00 am' },
+  ]}
+  faq={[
+    { q: 'I am out of shape. Should I get fit first?', a: 'No. Jiu-jitsu gets you fit. You train at your own pace and can step out to rest at any time.' },
+    { q: 'What do I wear to my first class?', a: '[CONFIRM WITH OWNER] Comfortable athletic clothes without zippers or pockets, like a t-shirt and shorts or track pants. If you have a gi, bring it.' },
+    { q: 'Will I get hurt?', a: 'Safety comes first. Beginners learn to tap and break-fall before anything else, and you roll with experienced partners who control the pace.' },
+    { q: 'Do I have to compete?', a: 'No. Most members train for fitness, self-defense and community. Competition is there if you want it.' },
+  ]}
+>
+  <section class="container-x section" aria-labelledby="first-h">
+    <h2 id="first-h" class="text-3xl font-bold mb-6">Your first class</h2>
+    <ol class="grid gap-4 md:grid-cols-3">
+      <li class="bg-surface border border-line rounded-lg p-6"><strong class="text-accent">1.</strong> <strong>Arrive 10 minutes early</strong><p class="text-muted mt-1"><span class="placeholder">CONFIRM</span> Meet the instructor, sign a waiver, change in the change room.</p></li>
+      <li class="bg-surface border border-line rounded-lg p-6"><strong class="text-accent">2.</strong> <strong>Warm up and learn</strong><p class="text-muted mt-1">A group warm-up, then technique shown step by step. A senior student partners with you.</p></li>
+      <li class="bg-surface border border-line rounded-lg p-6"><strong class="text-accent">3.</strong> <strong>Decide with no pressure</strong><p class="text-muted mt-1">Ask questions after class. Join only if it feels right.</p></li>
+    </ol>
+  </section>
+</Landing>

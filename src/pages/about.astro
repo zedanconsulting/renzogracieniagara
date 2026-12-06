@@ -1,14 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import Location from '../components/Location.astro';
 import s from '../content/settings.json';
 ---
-<Base title="About | Renzo Gracie Niagara St. Catharines" description="Founded in 2022 by Professor Fernando Brazileiro, Renzo Gracie Niagara is a Renzo Gracie Association academy in St. Catharines.">
-  <div class="container-x py-12 max-w-3xl">
-    <h1 class="text-4xl font-extrabold mb-6">About the academy</h1>
-    <p class="text-lg">Founded in {s.founded} by Professor Fernando Brazileiro, and affiliated with the Renzo Gracie Association.</p>
-    <h2 class="text-2xl font-bold mt-10">Find us</h2>
-    <address class="not-italic mt-2">{s.address.street}, {s.address.city}, {s.address.region} {s.address.postal}<br />{s.address.note}</address>
-    <p class="mt-4"><a class="underline" data-event="phone_click" href={`tel:${s.phoneHref}`}>{s.phone}</a> · <a class="underline" href={`mailto:${s.email}`}>{s.email}</a></p>
-    <a class="btn mt-6" data-event="directions_click" href={s.mapsUrl}>Get directions</a>
+<Base title="About | Renzo Gracie Niagara St. Catharines" description="Founded in 2022 by Professor Fernando Brazileiro, Renzo Gracie Niagara is a Renzo Gracie Association academy in St. Catharines built on community, not a fight team.">
+  <div class="container-x section max-w-3xl">
+    <p class="eyebrow">Our story</p>
+    <h1 class="text-4xl md:text-5xl font-extrabold mt-2 mb-6">A Rio jiu-jitsu family, in St. Catharines</h1>
+    <div class="space-y-4 text-lg">
+      <p>Professor Fernando Brazileiro started jiu-jitsu in Rio de Janeiro in 1995, training at Barra Gracie in the era of Renzo, Royler and Daniel Gracie. From 2000 to 2005 he taught in Japan during the PRIDE years, one of the first Brazilian jiu-jitsu instructors in the country. He earned his black belt in the Ryan Gracie Academy lineage.</p>
+      <p>After moving his family to Canada in 2022, he was invited to start a jiu-jitsu program at a local gym. It grew quickly, and in {s.founded} Renzo Gracie Niagara was founded. Today we train in our own space at Linwell Plaza, affiliated with the Renzo Gracie Association.</p>
+      <h2 class="text-2xl font-bold pt-6">Community first</h2>
+      <p>In Rio, the jiu-jitsu gym is a place you go even on days you do not train: to see friends and leave the stress of the day behind. That is the gym we built. New students are welcomed by members before the coach can say a word, and our members show up for each other off the mat too.</p>
+      <p>We are not a fight team. Members train for self-defense, fitness and confidence. When students do compete, they do well: 13 athletes brought home 12 medals at a recent tournament.</p>
+      <p class="text-base text-muted">Read more in <a class="underline" href={s.storyUrl} rel="noopener">Gymdesk Originals' feature on the academy</a>.</p>
+    </div>
   </div>
+  <Location />
 </Base>

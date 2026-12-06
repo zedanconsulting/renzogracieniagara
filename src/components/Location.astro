@@ -1,0 +1,23 @@
+---
+import s from '../content/settings.json';
+const q = encodeURIComponent(`${s.address.street}, ${s.address.city}, ${s.address.region} ${s.address.postal}`);
+---
+<section class="container-x section" aria-labelledby="loc-h">
+  <h2 id="loc-h" class="text-3xl font-bold mb-6">Find us</h2>
+  <div class="grid gap-6 md:grid-cols-2">
+    <div class="bg-surface border border-line rounded-lg p-6">
+      <address class="not-italic text-lg">{s.address.street}<br />{s.address.city}, {s.address.region} {s.address.postal}</address>
+      <p class="text-muted mt-1">{s.address.note}</p>
+      <h3 class="font-bold mt-6">Class hours</h3>
+      <dl class="mt-2 divide-y divide-line">
+        {s.hours.map(([d, h]) => <div class="py-2 flex justify-between gap-4"><dt>{d}</dt><dd class="text-muted text-right">{h}</dd></div>)}
+      </dl>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a class="btn" data-event="directions_click" href={s.mapsUrl}>Get directions</a>
+        <a class="btn btn-ghost" data-event="phone_click" href={`tel:${s.phoneHref}`}>{s.phone}</a>
+      </div>
+    </div>
+    <iframe title={`Map to ${s.name}`} class="w-full min-h-72 h-full rounded-lg border border-line" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${q}&output=embed`}></iframe>
+  </div>
+</section>

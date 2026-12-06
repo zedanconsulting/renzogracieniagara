@@ -8,7 +8,9 @@ import programs from '../content/programs.json';
 import inst from '../content/instructors.json';
 import p from '../content/pricing.json';
 import s from '../content/settings.json';
-const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: s.name,
+import tm from '../content/testimonials.json';
+import Location from '../components/Location.astro';
+const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: s.name, foundingDate: '2022-09',
   telephone: s.phone, email: s.email, url: Astro.site,
   address: { '@type': 'PostalAddress', streetAddress: s.address.street, addressLocality: s.address.city,
     addressRegion: s.address.region, postalCode: s.address.postal, addressCountry: 'CA' },
@@ -17,6 +19,15 @@ const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation'
 <Base title="Brazilian Jiu-Jitsu St. Catharines | Renzo Gracie Niagara" description="Beginner-friendly Brazilian jiu-jitsu, kids classes and self-defense in St. Catharines. Book your free class at Renzo Gracie Niagara.">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <Hero headline="Learn Brazilian Jiu-Jitsu in St. Catharines, even if you have never trained" sub="Real self-defense, fitness and confidence, taught by Brazilian black belts." />
+
+  <section class="container-x pb-4" aria-label="At a glance">
+    <ul class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+      <li class="bg-surface border border-line rounded-lg p-4"><strong class="block text-2xl text-accent">1995</strong><span class="text-sm text-muted">Training since, Rio de Janeiro</span></li>
+      <li class="bg-surface border border-line rounded-lg p-4"><strong class="block text-2xl text-accent">12 / 13</strong><span class="text-sm text-muted">Medals from athletes at a recent tournament</span></li>
+      <li class="bg-surface border border-line rounded-lg p-4"><strong class="block text-2xl text-accent">Ages 3+</strong><span class="text-sm text-muted">Little Ninjas to adults</span></li>
+      <li class="bg-surface border border-line rounded-lg p-4"><strong class="block text-2xl text-accent">Free</strong><span class="text-sm text-muted">First class, no gear needed</span></li>
+    </ul>
+  </section>
 
   <section class="container-x py-8" aria-labelledby="who">
     <h2 id="who" class="text-3xl font-bold mb-6">Who is it for?</h2>
@@ -49,9 +60,19 @@ const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation'
     <a href={u("/team")} class="underline mt-4 inline-flex min-h-11 items-center">Meet the team</a>
   </section>
 
-  <section class="container-x py-8"><blockquote class="bg-surface border border-line rounded-lg p-6"><span class="placeholder">TESTIMONIAL NEEDED</span></blockquote></section>
+  <section class="container-x py-8" aria-label="What members say">
+    {tm.map((x) => (
+      <figure class="bg-surface border-l-4 border-accent rounded-lg p-6">
+        <blockquote class="text-lg">"{x.quote}"</blockquote>
+        <figcaption class="mt-3 text-muted">{x.name}, {x.context}</figcaption>
+      </figure>
+    ))}
+    <p class="mt-3"><span class="placeholder">ADD 2 TO 3 GOOGLE REVIEWS + STAR RATING</span></p>
+  </section>
 
   <FAQ />
+
+  <Location />
 
   <section class="container-x py-8 text-center">
     <a href={u("/free-class")} class="btn">{s.ctaLabel}</a>

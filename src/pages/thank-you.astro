@@ -1,0 +1,16 @@
+---
+import { u } from "../lib/url";
+import Base from '../layouts/Base.astro';
+import s from '../content/settings.json';
+---
+<Base title="Thanks! | Renzo Gracie Niagara" description="Your free class request was received." noindex>
+  <div class="container-x section max-w-2xl text-center">
+    <p class="eyebrow">Request received</p>
+    <h1 class="text-4xl font-extrabold mt-2">See you on the mat</h1>
+    <p class="mt-4 text-lg text-muted">We will contact you shortly to confirm your class. Questions in the meantime? Call or text <a class="underline" href={`tel:${s.phoneHref}`}>{s.phone}</a>.</p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+      <a class="btn" href={u("/schedule")}>See the schedule</a>
+      <a class="btn btn-ghost" data-event="directions_click" href={s.mapsUrl}>Get directions</a>
+    </div>
+  </div>
+</Base>

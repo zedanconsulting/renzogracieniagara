@@ -1,0 +1,25 @@
+---
+// Free-class booking block. When settings.leadFormEmbed holds the Gymdesk lead-form embed HTML
+// (Gymdesk > Website > Forms > Embed, with post-submit redirect set to /thank-you), it renders that.
+// Until then it falls back to working contact routes so no visitor hits a dead end.
+import s from '../content/settings.json';
+interface Props { program?: string }
+const { program } = Astro.props;
+const smsBody = encodeURIComponent(`Hi, I'd like to book a free ${program ?? 'BJJ'} class.`);
+---
+<section id="book" class="bg-surface border border-line rounded-lg p-6 md:p-8 scroll-mt-24" aria-labelledby="book-h">
+  <p class="eyebrow">Free class</p>
+  <h2 id="book-h" class="text-3xl font-bold mt-1">Book your free class</h2>
+  {s.leadFormEmbed
+    ? <div class="mt-6" set:html={s.leadFormEmbed} />
+    : <>
+        <p class="text-muted mt-2">Tell us who is training and which class suits you.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          <a class="btn" data-event="lead_form_click" href={s.gymdeskContact}>Request online</a>
+          <a class="btn btn-ghost" data-event="phone_click" href={`tel:${s.phoneHref}`}>Call {s.phone}</a>
+          <a class="btn btn-ghost" data-event="sms_click" href={`sms:${s.phoneHref}?&body=${smsBody}`}>Text us</a>
+        </div>
+        <p class="mt-4 text-sm text-muted">Or email <a class="underline" href={`mailto:${s.email}`}>{s.email}</a>.</p>
+        <p class="mt-4"><span class="placeholder">GYMDESK LEAD FORM EMBED NEEDED (settings.json leadFormEmbed)</span></p>
+      </>}
+</section>
