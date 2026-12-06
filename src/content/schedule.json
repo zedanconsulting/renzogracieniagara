@@ -1,0 +1,24 @@
+{
+  "source": "Gymdesk, week of Nov 30 2026. Always confirm in Gymdesk.",
+  "days": [
+    { "day": "Monday", "classes": [
+      { "time": "10:00 to 11:15 am", "name": "Adults" },
+      { "time": "5:00 to 5:30 pm", "name": "Little Ninjas", "confirm": true },
+      { "time": "5:30 to 6:30 pm", "name": "Kids 01 and 02" },
+      { "time": "7:00 to 8:30 pm", "name": "Adults" } ] },
+    { "day": "Tuesday", "classes": [
+      { "time": "4:30 to 5:30 pm", "name": "Teenagers" },
+      { "time": "7:00 to 8:30 pm", "name": "Adults" } ] },
+    { "day": "Wednesday", "classes": [
+      { "time": "10:00 to 11:15 am", "name": "Adults" },
+      { "time": "5:00 to 5:30 pm", "name": "Little Ninjas" },
+      { "time": "5:30 to 6:30 pm", "name": "Kids 01 and 02" },
+      { "time": "7:00 to 8:30 pm", "name": "Adults" } ] },
+    { "day": "Thursday", "classes": [
+      { "time": "4:30 to 5:30 pm", "name": "Teenagers" },
+      { "time": "7:00 to 8:30 pm", "name": "Adults" } ] },
+    { "day": "Friday", "classes": [] },
+    { "day": "Saturday", "classes": [ { "time": "10:00 to 11:00 am", "name": "No-Gi and Family" } ] },
+    { "day": "Sunday", "classes": [] }
+  ]
+}

@@ -1,0 +1,27 @@
+---
+import { u } from "../lib/url";
+import s from '../content/settings.json';
+---
+<footer class="border-t border-line mt-16 py-10 text-muted">
+  <div class="container-x grid gap-8 md:grid-cols-3">
+    <div>
+      <p class="font-bold text-ink">{s.name}</p>
+      <address class="not-italic mt-2">
+        {s.address.street}<br />{s.address.city}, {s.address.region} {s.address.postal}<br />
+        <span class="text-sm">{s.address.note}</span>
+      </address>
+      <a class="underline min-h-11 inline-flex items-center" data-event="directions_click" href={s.mapsUrl}>Get directions</a>
+    </div>
+    <div class="flex flex-col">
+      <a class="underline min-h-11 inline-flex items-center" data-event="phone_click" href={`tel:${s.phoneHref}`}>{s.phone}</a>
+      <a class="underline min-h-11 inline-flex items-center" href={`mailto:${s.email}`}>{s.email}</a>
+      <a class="underline min-h-11 inline-flex items-center" href={s.instagram} rel="noopener">Instagram</a>
+    </div>
+    <div class="flex flex-col">
+      <a class="underline min-h-11 inline-flex items-center" href={u("/free-class")}>{s.ctaLabel}</a>
+      <a class="underline min-h-11 inline-flex items-center" data-event="signup_click" href={s.gymdeskSignup}>Join / Member login</a>
+      <a class="underline min-h-11 inline-flex items-center" href={u("/pricing")}>Pricing</a>
+    </div>
+  </div>
+  <p class="container-x mt-8 text-sm">© {new Date().getFullYear()} {s.name}. Affiliated with the Renzo Gracie Association.</p>
+</footer>

@@ -1,0 +1,17 @@
+---
+import faq from '../content/faq.json';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<section class="container-x py-12" aria-labelledby="faq-h">
+  <h2 id="faq-h" class="text-3xl font-bold mb-6">Questions</h2>
+  <div class="space-y-3">
+    {faq.map((f) => (
+      <details class="bg-surface border border-line rounded-lg p-4">
+        <summary class="cursor-pointer font-semibold min-h-11 flex items-center">{f.q}</summary>
+        <p class="mt-2 text-muted">{f.a}</p>
+      </details>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>

@@ -1,0 +1,26 @@
+---
+import p from '../content/pricing.json';
+import s from '../content/settings.json';
+---
+<div class="overflow-x-auto">
+  <table class="w-full text-left border-collapse min-w-[40rem]">
+    <caption class="sr-only">Membership prices in {p.currency}, taxes included</caption>
+    <thead><tr class="text-muted border-b border-line">
+      <th scope="col" class="py-3 pr-4">Program</th><th scope="col" class="py-3 pr-4">Monthly</th>
+      <th scope="col" class="py-3 pr-4">6 months</th><th scope="col" class="py-3">12 months</th>
+    </tr></thead>
+    <tbody>
+      {p.plans.map((pl) => (
+        <tr class="border-b border-line align-top">
+          <th scope="row" class="py-4 pr-4 font-bold">{pl.name}</th>
+          <td class="py-4 pr-4">{pl.monthly}</td>
+          <td class="py-4 pr-4">{pl.sixMonth}<br /><span class="text-sm text-muted">with {pl.sixMonthPerk}</span></td>
+          <td class="py-4">{pl.twelveMonth}<br /><span class="text-sm text-muted">with {pl.twelveMonthPerk}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="mt-4 text-sm text-muted">{p.currency}. {p.note}</p>
+<p class="mt-2">{p.trial} {p.trialConfirm && <span class="placeholder">CONFIRM trial vs one free class</span>}</p>
+<p class="mt-2 text-muted">{p.cancellation} <a class="underline" href={s.gymdeskSignup}>Full terms in Gymdesk</a>.</p>

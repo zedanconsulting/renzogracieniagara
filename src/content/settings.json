@@ -1,0 +1,15 @@
+{
+  "name": "Renzo Gracie Niagara",
+  "tagline": "Brazilian Jiu-Jitsu in St. Catharines",
+  "address": { "street": "486 Grantham Ave", "city": "St. Catharines", "region": "ON", "postal": "L2M 6W2", "note": "Corner of Grantham and Linwell, side corridor of Shoppers" },
+  "phone": "(905) 324-6508",
+  "phoneHref": "+19053246508",
+  "email": "graciestcatharines@gmail.com",
+  "instagram": "https://www.instagram.com/renzogracieniagara",
+  "gymdeskSignup": "https://renzogracieniagara.gymdesk.com",
+  "gymdeskSchedule": "https://renzogracieniagara.gymdesk.com",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=486+Grantham+Ave+St.+Catharines+ON+L2M+6W2",
+  "founded": "September 2022",
+  "ctaLabel": "Book Your Free Class",
+  "tracking": { "ads": "AW-18142280295", "ga4": "G-5R3DQ2ZJ51", "meta": "2198851887522749", "gtm": "[GTM CONTAINER ID NEEDED]" }
+}

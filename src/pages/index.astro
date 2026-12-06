@@ -1,0 +1,59 @@
+---
+import { u } from "../lib/url";
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import FAQ from '../components/FAQ.astro';
+import programs from '../content/programs.json';
+import inst from '../content/instructors.json';
+import p from '../content/pricing.json';
+import s from '../content/settings.json';
+const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: s.name,
+  telephone: s.phone, email: s.email, url: Astro.site,
+  address: { '@type': 'PostalAddress', streetAddress: s.address.street, addressLocality: s.address.city,
+    addressRegion: s.address.region, postalCode: s.address.postal, addressCountry: 'CA' },
+  sameAs: [s.instagram] };
+---
+<Base title="Brazilian Jiu-Jitsu St. Catharines | Renzo Gracie Niagara" description="Beginner-friendly Brazilian jiu-jitsu, kids classes and self-defense in St. Catharines. Book your free class at Renzo Gracie Niagara.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Hero headline="Learn Brazilian Jiu-Jitsu in St. Catharines, even if you have never trained" sub="Real self-defense, fitness and confidence, taught by Brazilian black belts." />
+
+  <section class="container-x py-8" aria-labelledby="who">
+    <h2 id="who" class="text-3xl font-bold mb-6">Who is it for?</h2>
+    <div class="grid gap-4 md:grid-cols-3">
+      <a class="bg-surface border border-line rounded-lg p-6 min-h-24 hover:border-accent" href={u("/beginners")}><strong class="text-xl">Adult beginners</strong><br /><span class="text-muted">Start from zero</span></a>
+      <a class="bg-surface border border-line rounded-lg p-6 min-h-24 hover:border-accent" href={u("/kids")}><strong class="text-xl">Kids and teens</strong><br /><span class="text-muted">Ages 3 and up</span></a>
+      <a class="bg-surface border border-line rounded-lg p-6 min-h-24 hover:border-accent" href={u("/women")}><strong class="text-xl">Women's self-defense</strong><br /><span class="text-muted">Practical and supportive</span></a>
+    </div>
+  </section>
+
+  <section class="container-x py-12" aria-labelledby="how">
+    <h2 id="how" class="text-3xl font-bold mb-6">How it works</h2>
+    <ol class="grid gap-4 md:grid-cols-3">
+      <li class="bg-surface border border-line rounded-lg p-6"><strong class="text-accent">1.</strong> <strong>Book</strong><p class="text-muted mt-1">Fill in the short form.</p></li>
+      <li class="bg-surface border border-line rounded-lg p-6"><strong class="text-accent">2.</strong> <strong>Come to class</strong><p class="text-muted mt-1">No experience or gear needed. <span class="placeholder">CONFIRM</span></p></li>
+      <li class="bg-surface border border-line rounded-lg p-6"><strong class="text-accent">3.</strong> <strong>Join if you like it</strong><p class="text-muted mt-1">Memberships from {p.fromPrice} a month.</p></li>
+    </ol>
+  </section>
+
+  <section class="container-x py-12" aria-labelledby="progs">
+    <h2 id="progs" class="text-3xl font-bold mb-6">Programs</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{programs.map((pr) => <ProgramCard {...pr} />)}</div>
+  </section>
+
+  <section class="container-x py-12" aria-labelledby="coaches">
+    <h2 id="coaches" class="text-3xl font-bold mb-6">Your instructors</h2>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {inst.map((i) => <li class="bg-surface border border-line rounded-lg p-4"><strong>{i.name}</strong><br /><span class="text-muted">{i.role}</span></li>)}
+    </ul>
+    <a href={u("/team")} class="underline mt-4 inline-flex min-h-11 items-center">Meet the team</a>
+  </section>
+
+  <section class="container-x py-8"><blockquote class="bg-surface border border-line rounded-lg p-6"><span class="placeholder">TESTIMONIAL NEEDED</span></blockquote></section>
+
+  <FAQ />
+
+  <section class="container-x py-8 text-center">
+    <a href={u("/free-class")} class="btn">{s.ctaLabel}</a>
+  </section>
+</Base>

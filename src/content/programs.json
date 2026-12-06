@@ -1,0 +1,8 @@
+[
+  { "id": "adults", "name": "BJJ Adults 16+", "age": "16+", "detail": "Gi and No-Gi. All levels, including complete beginners.", "href": "/beginners" },
+  { "id": "teens", "name": "Teenagers", "age": "Teens", "detail": "Technique, fitness and confidence in a supportive group.", "href": "/free-class" },
+  { "id": "youth", "name": "Youth 10 to 15", "age": "10 to 15", "detail": "Structured classes for growing athletes.", "href": "/kids" },
+  { "id": "kids", "name": "Kids 6 to 9 and 10 to 13", "age": "6 to 13", "detail": "Kids 01 (6 to 9) and Kids 02 (10 to 13).", "href": "/kids" },
+  { "id": "ninjas", "name": "Little Ninjas 3 to 5", "age": "3 to 5", "detail": "A first taste of jiu-jitsu through movement and play.", "href": "/kids" },
+  { "id": "family", "name": "Saturday No-Gi and Family", "age": "All ages", "detail": "Train together on Saturday mornings.", "href": "/free-class" }
+]

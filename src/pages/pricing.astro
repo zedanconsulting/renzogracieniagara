@@ -1,0 +1,12 @@
+---
+import { u } from "../lib/url";
+import Base from '../layouts/Base.astro';
+import PriceTable from '../components/PriceTable.astro';
+---
+<Base title="Pricing | Renzo Gracie Niagara St. Catharines" description="Clear Brazilian jiu-jitsu membership prices for adults, youth and kids in St. Catharines, taxes included.">
+  <div class="container-x py-12">
+    <h1 class="text-4xl font-extrabold mb-8">Pricing</h1>
+    <PriceTable />
+    <a href={u("/free-class")} class="btn mt-8">Book Your Free Class</a>
+  </div>
+</Base>

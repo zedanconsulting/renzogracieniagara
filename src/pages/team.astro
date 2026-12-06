@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import inst from '../content/instructors.json';
+---
+<Base title="Our Instructors | Renzo Gracie Niagara St. Catharines" description="Meet the Brazilian jiu-jitsu black belt instructors at Renzo Gracie Niagara in St. Catharines.">
+  <div class="container-x py-12">
+    <h1 class="text-4xl font-extrabold mb-8">Instructors</h1>
+    <div class="grid gap-4 md:grid-cols-2">
+      {inst.map((i) => (
+        <article class="bg-surface border border-line rounded-lg p-6">
+          <h2 class="text-xl font-bold">{i.name}</h2>
+          <p class="text-accent">{i.role}</p>
+          <p class="mt-2 text-muted">{i.bio ?? <span class="placeholder">[BIO NEEDED]</span>}</p>
+        </article>
+      ))}
+    </div>
+    <p class="mt-6"><span class="placeholder">CONFIRM</span> whether Amy Cadeau (yoga, Reiki) and Clara (dance) stay on the site.</p>
+  </div>
+</Base>

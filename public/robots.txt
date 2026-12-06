@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /changes
+Disallow: /thank-you
+Sitemap: https://renzogracieniagara.com/sitemap-index.xml

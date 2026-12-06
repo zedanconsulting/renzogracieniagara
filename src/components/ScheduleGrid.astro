@@ -1,0 +1,23 @@
+---
+import sch from '../content/schedule.json';
+import s from '../content/settings.json';
+---
+<div class="grid gap-4 md:grid-cols-2">
+  {sch.days.map((d) => (
+    <section class="bg-surface border border-line rounded-lg p-5" aria-labelledby={`d-${d.day}`}>
+      <h2 id={`d-${d.day}`} class="text-xl font-bold">{d.day}</h2>
+      {d.classes.length === 0
+        ? <p class="text-muted mt-2">No classes</p>
+        : <ul class="mt-2 divide-y divide-line">
+            {d.classes.map((c: any) => (
+              <li class="py-2 flex justify-between gap-4">
+                <span>{c.name} {c.confirm && <span class="placeholder">CONFIRM day</span>}</span>
+                <span class="text-muted whitespace-nowrap">{c.time}</span>
+              </li>
+            ))}
+          </ul>}
+    </section>
+  ))}
+</div>
+<p class="mt-4 text-sm text-muted">Source: {sch.source}</p>
+<a class="btn mt-4" data-event="signup_click" href={s.gymdeskSchedule}>Open live schedule in Gymdesk</a>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import programs from '../content/programs.json';
+---
+<Base title="Programs: Adults, Kids and Teens BJJ | Renzo Gracie Niagara" description="Brazilian jiu-jitsu for adults, teenagers, kids and Little Ninjas in St. Catharines. Find your class and book free.">
+  <div class="container-x py-12">
+    <h1 class="text-4xl font-extrabold">Programs</h1>
+    <p class="text-muted mt-2">Self-defense is part of every class.</p>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{programs.map((pr) => <ProgramCard {...pr} />)}</div>
+  </div>
+</Base>

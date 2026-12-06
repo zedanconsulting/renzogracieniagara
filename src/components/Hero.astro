@@ -1,0 +1,21 @@
+---
+import { u } from "../lib/url";
+import s from '../content/settings.json';
+import p from '../content/pricing.json';
+interface Props { headline: string; sub: string; proof?: string }
+const { headline, sub, proof = 'Brazilian black belt instructors. All levels welcome.' } = Astro.props;
+---
+<section class="container-x py-14 md:py-24 grid gap-8 md:grid-cols-2 items-center">
+  <div>
+    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">{headline}</h1>
+    <p class="mt-4 text-lg text-muted">{sub}</p>
+    <p class="mt-2 text-sm text-muted">{proof}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={u("/free-class")} class="btn">{s.ctaLabel}</a>
+      <a href={u("/pricing")} class="btn btn-ghost">Memberships from {p.fromPrice} a month</a>
+    </div>
+  </div>
+  <div class="aspect-video rounded-lg bg-surface border border-line grid place-items-center text-muted text-center p-4">
+    <span class="placeholder">HERO VIDEO / IMAGE NEEDED (from landing page assets)</span>
+  </div>
+</section>

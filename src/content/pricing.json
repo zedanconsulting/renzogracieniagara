@@ -1,0 +1,14 @@
+{
+  "currency": "CAD",
+  "note": "Taxes included. Prices from Gymdesk as of 2026-12-05.",
+  "trial": "3-week trial: 2 free sessions (1 session for Little Ninjas).",
+  "trialConfirm": true,
+  "cancellation": "30 days notice to cancel. Prepaid plans can be frozen for up to 30 days.",
+  "plans": [
+    { "id": "adults", "name": "Adults 16+", "monthly": "$146.40", "sixMonth": "$790.72", "sixMonthPerk": "free gi", "twelveMonth": "$1,246.00", "twelveMonthPerk": "free gi and rashguard" },
+    { "id": "youth", "name": "Youth 10 to 15", "monthly": "$117.23", "sixMonth": "$642.70", "sixMonthPerk": "free gi or uniform", "twelveMonth": "$1,012.00", "twelveMonthPerk": "free gi and rashguard" },
+    { "id": "kids", "name": "Kids 6 to 9", "monthly": "$93.89", "sixMonth": "$530.70", "sixMonthPerk": "free gi", "twelveMonth": "$830.00", "twelveMonthPerk": "free gi and rashguard" },
+    { "id": "ninjas", "name": "Little Ninjas 3 to 5", "monthly": "$70.56", "sixMonth": "$419.00", "sixMonthPerk": "free uniform", "twelveMonth": "$551.00", "twelveMonthPerk": "free gi and rashguard" }
+  ],
+  "fromPrice": "$70.56"
+}
