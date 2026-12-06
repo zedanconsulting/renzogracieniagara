@@ -3,12 +3,13 @@
 import Base from '../layouts/Base.astro';
 import LeadBlock from './LeadBlock.astro';
 import t from '../content/testimonials.json';
+import Gallery from './Gallery.astro';
 interface QA { q: string; a: string }
 interface Props {
   title: string; description: string; eyebrow: string; h1: string; lead: string;
-  points: string[]; classes: { name: string; when: string }[]; faq: QA[]; program?: string;
+  points: string[]; tag?: string; classes: { name: string; when: string }[]; faq: QA[]; program?: string;
 }
-const { title, description, eyebrow, h1, lead, points, classes, faq, program } = Astro.props;
+const { title, description, eyebrow, h1, lead, points, tag, classes, faq, program } = Astro.props;
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/^\[CONFIRM[^\]]*\]\s*/, '') } })) };
 ---
@@ -37,6 +38,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
   )}
 
   <slot />
+
+  {tag && <Gallery tag={tag} title="Inside the academy" />}
 
   {t[0] && (
     <section class="container-x section">

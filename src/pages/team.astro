@@ -1,19 +1,29 @@
 ---
+import { u } from "../lib/url";
 import Base from '../layouts/Base.astro';
 import inst from '../content/instructors.json';
 ---
 <Base title="Our Instructors | Renzo Gracie Niagara St. Catharines" description="Meet the Brazilian jiu-jitsu black belt instructors at Renzo Gracie Niagara in St. Catharines.">
-  <div class="container-x py-12">
-    <h1 class="text-4xl font-extrabold mb-8">Instructors</h1>
-    <div class="grid gap-4 md:grid-cols-2">
+  <div class="container-x section">
+    <p class="eyebrow">The team</p>
+    <h1 class="text-4xl md:text-5xl font-extrabold mt-2 mb-8">Instructors</h1>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {inst.map((i) => (
-        <article class="bg-surface border border-line rounded-lg p-6">
-          <h2 class="text-xl font-bold">{i.name}</h2>
-          <p class="text-accent">{i.role}</p>
-          <p class="mt-2 text-muted">{i.bio ?? <span class="placeholder">[BIO NEEDED]</span>}</p>
+        <article class="bg-surface border border-line rounded-lg overflow-hidden flex flex-col">
+          <img src={u(i.photo)} alt={`${i.name}, ${i.role}`} width="600" height="750" loading="lazy" class="w-full aspect-[4/5] object-cover object-top" />
+          <div class="p-5 flex-1">
+            <h2 class="text-2xl font-bold">{i.name}</h2>
+            <p class="text-accent font-semibold">{i.role}</p>
+            <p class="mt-2 text-muted">{i.bio ?? <span class="placeholder">[BIO NEEDED]</span>}</p>
+          </div>
         </article>
       ))}
     </div>
+    <p class="mt-4 text-sm text-muted">Photos by EllaPhotos. <span class="placeholder">CONFIRM reuse rights; portraits predate recent promotions</span></p>
+    <figure class="mt-12 grid gap-6 md:grid-cols-2 items-center">
+      <img src={u("/media/team/fernando-reinaldo.webp")} alt="Professor Fernando Brazileiro and Reinaldo, both black belts, smiling on the mat" width="900" height="872" loading="lazy" class="w-full rounded-lg border border-line" />
+      <figcaption class="text-lg">Reinaldo (left) and Professor Fernando Brazileiro (right).</figcaption>
+    </figure>
     <p class="mt-6"><span class="placeholder">CONFIRM</span> whether Amy Cadeau (yoga, Reiki) and Clara (dance) stay on the site.</p>
   </div>
 </Base>

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Location from '../components/Location.astro';
+import Gallery from '../components/Gallery.astro';
+import { u } from '../lib/url';
 import s from '../content/settings.json';
 ---
 <Base title="About | Renzo Gracie Niagara St. Catharines" description="Founded in 2022 by Professor Fernando Brazileiro, Renzo Gracie Niagara is a Renzo Gracie Association academy in St. Catharines built on community, not a fight team.">
@@ -13,8 +15,16 @@ import s from '../content/settings.json';
       <h2 class="text-2xl font-bold pt-6">Community first</h2>
       <p>In Rio, the jiu-jitsu gym is a place you go even on days you do not train: to see friends and leave the stress of the day behind. That is the gym we built. New students are welcomed by members before the coach can say a word, and our members show up for each other off the mat too.</p>
       <p>We are not a fight team. Members train for self-defense, fitness and confidence. When students do compete, they do well: 13 athletes brought home 12 medals at a recent tournament.</p>
+      <figure class="pt-4">
+        <video class="w-full max-w-sm mx-auto rounded-lg border border-line bg-surface" controls preload="none" playsinline
+          poster={u("/media/tour-poster.webp")} width="480" height="856">
+          <source src={u("/media/tour.mp4")} type="video/mp4" />
+        </video>
+        <figcaption class="text-center text-sm text-muted mt-2">A walk through the academy</figcaption>
+      </figure>
       <p class="text-base text-muted">Read more in <a class="underline" href={s.storyUrl} rel="noopener">Gymdesk Originals' feature on the academy</a>.</p>
     </div>
   </div>
+  <Gallery tag="about" title="The academy" />
   <Location />
 </Base>

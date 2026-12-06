@@ -11,7 +11,7 @@ const current = (href: string) => (path.startsWith(u(href)) ? 'page' : undefined
 <header class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md border-b border-line">
   <div class="container-x flex items-center justify-between gap-3 min-h-16 md:min-h-20">
     <a href={u("/")} class="group inline-flex items-center gap-2.5 min-h-11 shrink-0" aria-label={`${s.name} home`}>
-      <span aria-hidden="true" class="block w-1.5 h-8 bg-brand rounded-sm"></span>
+      <img src={u("/media/logo-96.webp")} alt="" width="40" height="40" class="w-10 h-10 rounded-full" />
       <span class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wide text-xl md:text-2xl leading-none">{s.name}</span>
     </a>
 
@@ -30,7 +30,7 @@ const current = (href: string) => (path.startsWith(u(href)) ? 'page' : undefined
           <svg aria-hidden="true" class="w-5 h-5 hidden group-open/menu:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           <span class="group-open/menu:hidden">Menu</span><span class="hidden group-open/menu:inline">Close</span>
         </summary>
-        <nav aria-label="Mobile" class="absolute inset-x-0 top-full bg-bg border-b border-line shadow-2xl shadow-black/60 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <nav aria-label="Mobile" class="absolute inset-x-0 top-full bg-bg border-b border-line shadow-2xl shadow-[#0b1f3a]/15 max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <ul class="container-x py-3">
             {nav.map(([href, label]) => (
               <li class="border-b border-line last:border-b-0">

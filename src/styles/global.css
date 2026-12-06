@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Theme tokens. Contrast (WCAG): ink/bg 17.8, muted/surface 7.0,
-   accent/surface 5.4, white/brand 5.0, placeholder 6.8.
+   Theme tokens: blue and white, from the Renzo Gracie Team logo (#034a9a).
+   Contrast (WCAG): ink/bg 16.5, muted/surface 6.6, accent/bg 8.6,
+   white/brand 8.6, placeholder 8.4.
    ------------------------------------------------------------------ */
 @theme {
   /* Surfaces */
-  --color-bg: #0c0c0e;          /* page background */
-  --color-surface: #17171a;     /* cards, panels */
-  --color-surface-2: #202024;   /* raised / hover surface */
-  --color-line: #2a2a30;        /* hairline borders */
-  --color-line-strong: #3d3d45; /* emphasised borders, ghost buttons */
+  --color-bg: #ffffff;          /* page background */
+  --color-surface: #f3f6fb;     /* cards, panels */
+  --color-surface-2: #e7eef9;   /* raised / hover surface */
+  --color-line: #dbe3ef;        /* hairline borders */
+  --color-line-strong: #b4c3da; /* emphasised borders, ghost buttons */
   /* Text */
-  --color-ink: #f4f4f5;
-  --color-muted: #a1a1aa;
-  /* Red: accent = text/border-safe on dark; brand = fills with white text */
-  --color-accent: #ff4d40;
-  --color-accent-hover: #ff7a70;
-  --color-brand: #d7261e;
-  --color-brand-hover: #b81c15;
+  --color-ink: #0b1f3a;
+  --color-muted: #4b5b73;
+  /* Logo blue: accent = text/borders, brand = fills with white text */
+  --color-accent: #034a9a;
+  --color-accent-hover: #02386f;
+  --color-brand: #034a9a;
+  --color-brand-hover: #02386f;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
@@ -43,7 +44,7 @@
   p { text-wrap: pretty; }
 
   ::selection { background: var(--color-brand); color: #fff; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
   a { text-underline-offset: 0.2em; }
 }
 
@@ -55,7 +56,7 @@
   @media (min-width: 48rem) { .section { padding-block: 5.5rem; } }
   .prose-width { max-width: var(--container-prose); }
 
-  /* Small uppercase red label above headings */
+  /* Small uppercase blue label above headings */
   .eyebrow {
     display: inline-flex; align-items: center; gap: .6rem;
     font-family: var(--font-display); font-weight: 700; font-size: .9rem;
@@ -99,16 +100,16 @@
   }
   .disclosure[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
 
-  /* Dark textured backdrop (mat/tatami feel) for heroes and CTA bands */
+  /* Light textured backdrop (mat/tatami feel) for heroes and CTA bands */
   .backdrop-mat {
     background-color: var(--color-bg);
     background-image:
-      radial-gradient(ellipse 80% 60% at 85% 20%, rgb(215 38 30 / .28), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 0% 100%, rgb(215 38 30 / .12), transparent 70%),
-      repeating-linear-gradient(135deg, rgb(255 255 255 / .025) 0 2px, transparent 2px 14px),
-      linear-gradient(180deg, #141417, var(--color-bg));
+      radial-gradient(ellipse 80% 60% at 85% 20%, rgb(3 74 154 / .14), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 0% 100%, rgb(3 74 154 / .07), transparent 70%),
+      repeating-linear-gradient(135deg, rgb(3 74 154 / .035) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, var(--color-surface), var(--color-bg));
   }
 
   /* Content placeholders: keep highly visible */
-  .placeholder { background: #5a4a00; color: #ffe27a; padding: 0 .35rem; border-radius: .25rem; font-size: .85em; font-family: var(--font-sans); text-transform: none; letter-spacing: normal; }
+  .placeholder { background: #fff1a8; color: #4a3d00; outline: 1px solid #e0c200; padding: 0 .35rem; border-radius: .25rem; font-size: .85em; font-family: var(--font-sans); text-transform: none; letter-spacing: normal; }
 }

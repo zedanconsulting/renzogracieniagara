@@ -1,6 +1,26 @@
 [
-  { "name": "Fernando Brazileiro", "role": "Head coach, black belt 3rd degree", "bio": "Began BJJ in Rio de Janeiro in 1995 and taught BJJ in Japan from 2000. Police self-defense instructor since 1997. Certified in First Aid, CPR, AED and Mental Health First Aid." },
-  { "name": "Reinaldo", "role": "Black belt", "bio": null },
-  { "name": "Rodrigo", "role": "Brown belt", "bio": null },
-  { "name": "Juliano", "role": "Purple belt", "bio": null }
+  {
+    "name": "Fernando Brazileiro",
+    "role": "Head coach, black belt 3rd degree",
+    "bio": "Began BJJ in Rio de Janeiro in 1995 and taught BJJ in Japan from 2000. Police self-defense instructor since 1997. Certified in First Aid, CPR, AED and Mental Health First Aid.",
+    "photo": "/media/team/fernando.webp"
+  },
+  {
+    "name": "Reinaldo",
+    "role": "Black belt",
+    "bio": null,
+    "photo": "/media/team/reinaldo.webp"
+  },
+  {
+    "name": "Rodrigo",
+    "role": "Black belt",
+    "bio": null,
+    "photo": "/media/team/rodrigo.webp"
+  },
+  {
+    "name": "Juliano",
+    "role": "Brown belt",
+    "bio": null,
+    "photo": "/media/team/juliano.webp"
+  }
 ]

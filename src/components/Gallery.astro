@@ -1,0 +1,19 @@
+---
+import { u } from "../lib/url";
+import all from '../content/gallery.json';
+interface Props { tag: string; title?: string; limit?: number }
+const { tag, title = 'Life on the mat', limit = 6 } = Astro.props;
+const photos = all.filter((p) => p.tags.includes(tag)).slice(0, limit);
+---
+{photos.length > 0 && (
+  <section class="container-x section" aria-label={title}>
+    <h2 class="text-3xl font-bold mb-6">{title}</h2>
+    <ul class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
+      {photos.map((p) => (
+        <li class="overflow-hidden rounded-lg border border-line aspect-square bg-surface">
+          <img src={u(p.src)} alt={p.alt} loading="lazy" decoding="async" width="900" height="876" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

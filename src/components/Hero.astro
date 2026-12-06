@@ -23,15 +23,15 @@ const hasMedia = Astro.slots.has('media');
       </div>
     </div>
 
-    <div class="relative">
+    <div class="relative w-full max-w-sm mx-auto md:max-w-none">
       <div aria-hidden="true" class="absolute -inset-3 -z-10 border border-accent/40 rounded-lg translate-x-3 translate-y-3 hidden md:block"></div>
-      <div class="relative aspect-[4/3] md:aspect-[4/5] lg:aspect-[4/3] overflow-hidden rounded-lg border border-line-strong bg-surface shadow-2xl shadow-black/50">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-lg border border-line-strong bg-surface shadow-2xl shadow-[#0b1f3a]/25">
         {hasMedia
           ? <slot name="media" />
-          : <div class="absolute inset-0 grid place-items-center p-6 text-center bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/.06),transparent_60%)]">
+          : <div class="absolute inset-0 grid place-items-center p-6 text-center bg-[radial-gradient(circle_at_30%_20%,rgb(3_74_154/.08),transparent_60%)]">
               <span class="placeholder">HERO VIDEO / IMAGE NEEDED (from landing page assets)</span>
             </div>}
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1f3a]/30 via-transparent to-transparent"></div>
       </div>
     </div>
   </div>

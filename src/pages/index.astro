@@ -10,6 +10,7 @@ import p from '../content/pricing.json';
 import s from '../content/settings.json';
 import tm from '../content/testimonials.json';
 import Location from '../components/Location.astro';
+import Gallery from '../components/Gallery.astro';
 const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: s.name, foundingDate: '2022-09',
   telephone: s.phone, email: s.email, url: Astro.site,
   address: { '@type': 'PostalAddress', streetAddress: s.address.street, addressLocality: s.address.city,
@@ -18,7 +19,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation'
 ---
 <Base title="Brazilian Jiu-Jitsu St. Catharines | Renzo Gracie Niagara" description="Beginner-friendly Brazilian jiu-jitsu, kids classes and self-defense in St. Catharines. Book your free class at Renzo Gracie Niagara.">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <Hero headline="Learn Brazilian Jiu-Jitsu in St. Catharines, even if you have never trained" sub="Real self-defense, fitness and confidence, taught by Brazilian black belts." />
+  <Hero headline="Learn Brazilian Jiu-Jitsu in St. Catharines, even if you have never trained" sub="Real self-defense, fitness and confidence, taught by Brazilian black belts.">
+    <video slot="media" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata"
+      poster={u("/media/hero-poster.webp")} aria-label="Students training Brazilian jiu-jitsu at Renzo Gracie Niagara">
+      <source src={u("/media/hero.mp4")} type="video/mp4" />
+    </video>
+    <script is:inline slot="media">if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });</script>
+  </Hero>
 
   <section class="container-x pb-4" aria-label="At a glance">
     <ul class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
@@ -55,7 +62,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation'
   <section class="container-x py-12" aria-labelledby="coaches">
     <h2 id="coaches" class="text-3xl font-bold mb-6">Your instructors</h2>
     <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {inst.map((i) => <li class="bg-surface border border-line rounded-lg p-4"><strong>{i.name}</strong><br /><span class="text-muted">{i.role}</span></li>)}
+      {inst.map((i) => <li class="bg-surface border border-line rounded-lg overflow-hidden"><img src={u(i.photo)} alt={`${i.name}, ${i.role}`} loading="lazy" width="600" height="750" class="w-full aspect-[4/5] object-cover object-top" /><div class="p-4"><strong>{i.name}</strong><br /><span class="text-muted">{i.role}</span></div></li>)}
     </ul>
     <a href={u("/team")} class="underline mt-4 inline-flex min-h-11 items-center">Meet the team</a>
   </section>
@@ -69,6 +76,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'SportsActivityLocation'
     ))}
     <p class="mt-3"><span class="placeholder">ADD 2 TO 3 GOOGLE REVIEWS + STAR RATING</span></p>
   </section>
+
+  <Gallery tag="home" />
 
   <FAQ />
 
